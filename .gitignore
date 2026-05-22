@@ -1,0 +1,20 @@
+# ── Environment & secrets ────────────────────────────────────
+.env
+config.local.php
+
+# ── OS / editor noise ────────────────────────────────────────
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# ── PHP / Composer ────────────────────────────────────────────
+vendor/
+composer.lock
+
+# ── Logs & cache ─────────────────────────────────────────────
+*.log
+/logs/
+/cache/
