@@ -104,22 +104,117 @@ function renderSelect(string $name, string $id, array $options, string $selected
     </div>
 </div>
 
-<!-- Row 4: first viewing datetime -->
+<!-- Row 4: first viewing — custom DD.MM.YYYY HH:MM picker -->
+<?php
+// Convert stored Y-m-d H:i:s or Y-m-dTH:i to display format dd.mm.yyyy hh:mm
+$viewingDisplay = '';
+$raw = $v['first_viewing'] ?? '';
+if ($raw !== '') {
+    $dtParse = DateTime::createFromFormat('Y-m-d\TH:i', $raw)
+             ?: DateTime::createFromFormat('Y-m-d H:i:s', $raw)
+             ?: DateTime::createFromFormat('Y-m-d H:i', $raw);
+    if ($dtParse) $viewingDisplay = $dtParse->format('d.m.Y H:i');
+}
+$maxYear = date('Y');
+?>
 <div class="form-group">
-    <label class="form-label" for="first_viewing">
+    <label class="form-label" for="first_viewing_display">
         <?= e(__('first_viewing')) ?><span class="required" aria-hidden="true">*</span>
     </label>
+
+    <!-- Visible display input -->
     <input
-        type="datetime-local"
-        id="first_viewing"
-        name="first_viewing"
+        type="text"
+        id="first_viewing_display"
         class="form-input <?= isset($errors['first_viewing']) ? 'is-invalid' : '' ?>"
-        value="<?= e($v['first_viewing'] ?? '') ?>"
-        required
-        data-error-required="<?= e(__('field_required')) ?>"
+        value="<?= e($viewingDisplay) ?>"
+        placeholder="DD.MM.LLLL HH:MM"
+        autocomplete="off"
+        inputmode="numeric"
+        maxlength="16"
+        data-viewing-display
     >
-    <div class="form-hint"><?= e(__('first_viewing')) ?> — DD.MM.YYYY HH:MM</div>
+
+    <!-- Hidden field submitted to server (Y-m-dTH:i format) -->
+    <input type="hidden" id="first_viewing" name="first_viewing"
+           value="<?= e($v['first_viewing'] ?? '') ?>"
+           data-viewing-hidden
+           data-max-year="<?= $maxYear ?>">
+
+    <div class="form-hint"><?= e(__('viewing_date_hint')) ?></div>
     <?php if (isset($errors['first_viewing'])): ?>
         <div class="form-error"><?= e($errors['first_viewing']) ?></div>
     <?php endif; ?>
 </div>
+
+<script>
+(function () {
+    const display = document.querySelector('[data-viewing-display]');
+    const hidden  = document.querySelector('[data-viewing-hidden]');
+    if (!display || !hidden) return;
+
+    const maxYear = parseInt(hidden.dataset.maxYear, 10);
+
+    // Auto-insert dots and colon as user types
+    display.addEventListener('input', function () {
+        let val = this.value.replace(/[^0-9]/g, '');
+        let out = '';
+        if (val.length > 0)  out = val.substring(0, 2);
+        if (val.length > 2)  out += '.' + val.substring(2, 4);
+        if (val.length > 4)  out += '.' + val.substring(4, 8);
+        if (val.length > 8)  out += ' ' + val.substring(8, 10);
+        if (val.length > 10) out += ':' + val.substring(10, 12);
+        this.value = out;
+        syncHidden();
+    });
+
+    display.addEventListener('keydown', function (e) {
+        // Allow backspace to work naturally
+        if (e.key === 'Backspace') {
+            // Remove trailing separator if present
+            const v = this.value;
+            if (v.endsWith('.') || v.endsWith(' ') || v.endsWith(':')) {
+                e.preventDefault();
+                this.value = v.slice(0, -1);
+                syncHidden();
+            }
+        }
+    });
+
+    function syncHidden() {
+        const val = display.value; // e.g. "14.06.2025 10:30"
+        const match = val.match(/^(\d{2})\.(\d{2})\.(\d{4})\s(\d{2}):(\d{2})$/);
+        if (match) {
+            const [, dd, mm, yyyy, hh, mi] = match;
+            const year = parseInt(yyyy, 10);
+            if (year > maxYear) {
+                display.classList.add('is-invalid');
+                hidden.value = '';
+                return;
+            }
+            display.classList.remove('is-invalid');
+            hidden.value = `${yyyy}-${mm}-${dd}T${hh}:${mi}`;
+        } else {
+            hidden.value = '';
+        }
+    }
+
+    // Validate on blur
+    display.addEventListener('blur', function () {
+        const val = this.value.trim();
+        if (val === '') { hidden.value = ''; return; }
+        const match = val.match(/^(\d{2})\.(\d{2})\.(\d{4})\s(\d{2}):(\d{2})$/);
+        if (!match) {
+            display.classList.add('is-invalid');
+        } else {
+            const year = parseInt(match[3], 10);
+            if (year > maxYear) {
+                display.classList.add('is-invalid');
+                hidden.value = '';
+            } else {
+                display.classList.remove('is-invalid');
+            }
+        }
+    });
+})();
+</script>

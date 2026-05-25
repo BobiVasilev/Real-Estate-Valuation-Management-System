@@ -9,6 +9,22 @@ $altLabel = $lang === 'sl' ? 'EN' : 'SL';
 
 // Detect current page for active link highlight
 $currentPage = basename($_SERVER['PHP_SELF']);
+
+// Fetch avatar for nav display
+$navAvatar   = null;
+$navInitials = '';
+$uid = currentUserId();
+if ($uid) {
+    try {
+        $stmtNav = getDB()->prepare('SELECT avatar, first_name, last_name FROM users WHERE id = ? LIMIT 1');
+        $stmtNav->execute([$uid]);
+        $navUser = $stmtNav->fetch();
+        if ($navUser) {
+            $navAvatar   = $navUser['avatar'] ?: null;
+            $navInitials = strtoupper(substr($navUser['first_name'],0,1) . substr($navUser['last_name'],0,1));
+        }
+    } catch (\Exception $e) {}
+}
 ?>
 <nav class="nav" role="navigation" aria-label="Main navigation">
     <div class="container">
@@ -66,9 +82,14 @@ $currentPage = basename($_SERVER['PHP_SELF']);
                 <div class="nav__divider" aria-hidden="true"></div>
 
                 <!-- User info + logout -->
-                <span class="nav__link text-muted" style="font-size:.8125rem; padding-inline:.5rem;">
-                    <?= currentUserName() ?>
-                </span>
+                <a href="/profile.php" style="display:flex;align-items:center;gap:.5rem;text-decoration:none;padding:.25rem .5rem;border-radius:var(--radius-sm);transition:background var(--transition);" title="<?= e(currentUserName()) ?>">
+                    <?php if ($navAvatar): ?>
+                        <img src="<?= e($navAvatar) ?>" alt="" style="width:28px;height:28px;border-radius:50%;object-fit:cover;border:2px solid var(--color-border);">
+                    <?php else: ?>
+                        <div style="width:28px;height:28px;border-radius:50%;background:var(--color-accent);color:#fff;display:flex;align-items:center;justify-content:center;font-size:.65rem;font-weight:700;font-family:var(--font-body);flex-shrink:0;"><?= e($navInitials) ?></div>
+                    <?php endif; ?>
+                    <span style="font-size:.8125rem;color:var(--color-text-muted);"><?= currentUserName() ?></span>
+                </a>
                 <a href="/logout.php" class="nav__link" style="font-size:.875rem;">
                     <?= e(__('nav_logout')) ?>
                 </a>

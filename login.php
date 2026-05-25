@@ -172,15 +172,15 @@ require_once __DIR__ . '/includes/partials/head.php';
     <div class="auth-panel auth-panel--hero" aria-hidden="true">
         <div class="auth-hero__content">
             <p class="auth-hero__label">Cenitve nepremičnin · Real Estate</p>
-            <h2 class="auth-hero__title">Vaše cenitve na enem mestu</h2>
+            <h2 class="auth-hero__title"><?= e(__('login_hero_title')) ?></h2>
             <p class="auth-hero__text">
-                Upravljajte vse postopke ocenjevanja vrednosti nepremičnin pregledno in učinkovito.
+                <?= e(__('login_hero_text')) ?>
             </p>
             <ul class="auth-hero__features">
-                <li>Namen in podlaga vrednosti</li>
-                <li>Premisa vrednosti po standardih</li>
-                <li>Sledenje prvim ogledom</li>
-                <li>Varni osebni podatki naročnikov</li>
+                <li><?= e(__('purpose')) ?> &amp; <?= e(__('value_basis')) ?></li>
+                <li><?= e(__('value_premise')) ?></li>
+                <li><?= e(__('first_viewing')) ?></li>
+                <li><?= e(__('home_feature4_title')) ?></li>
             </ul>
         </div>
     </div>

@@ -176,4 +176,48 @@ return [
     '404_heading'           => '404 — Page Not Found',
     '404_text'              => 'The page you are looking for does not exist or has been moved.',
     '404_cta'               => 'Back to dashboard',
+
+    // ── Landing / home page ───────────────────────────────────
+    'home_hero_label'       => 'Professional tools for valuers',
+    'home_hero_title'       => 'Real Estate Valuation Management',
+    'home_hero_subtitle'    => 'Track clients, valuation purposes, bases of value, and viewing appointments — all in one place.',
+    'home_cta_join'         => 'Get started for free',
+    'home_cta_login'        => 'Log in',
+    'home_cta_register'     => 'Register',
+    'home_feature1_title'   => 'Full overview',
+    'home_feature1_text'    => 'All valuations in one place with search, filters, and sorting.',
+    'home_feature2_title'   => 'Viewing tracker',
+    'home_feature2_text'    => 'Upcoming appointments always in view — never miss a viewing.',
+    'home_feature3_title'   => 'Bilingual',
+    'home_feature3_text'    => 'Interface in Slovenian and English with a single click.',
+    'home_feature4_title'   => 'Secure data',
+    'home_feature4_text'    => 'Your data is protected with bcrypt passwords and PDO queries.',
+    'home_stats_users'      => 'active valuers',
+    'home_stats_vals'       => 'valuations created',
+    'home_stats_uptime'     => 'uptime',
+    'home_already'          => 'Already have an account?',
+
+    // ── Profile — extended ────────────────────────────────────
+    'profile_photo'         => 'Profile photo',
+    'profile_photo_change'  => 'Change photo',
+    'profile_photo_remove'  => 'Remove photo',
+    'profile_photo_hint'    => 'JPG or PNG, max 2 MB',
+    'profile_photo_updated' => 'Profile photo updated.',
+    'profile_photo_removed' => 'Profile photo removed.',
+    'profile_photo_invalid' => 'Invalid file. Only JPG and PNG under 2 MB are allowed.',
+    'profile_stats'         => 'Statistics',
+    'stat_total'            => 'Total valuations',
+    'stat_upcoming'         => 'Upcoming viewings',
+    'stat_this_month'       => 'This month',
+    'stat_last_action'      => 'Last activity',
+
+    // ── Login hero (translated) ───────────────────────────────
+    'login_hero_title'      => 'Your valuations in one place',
+    'login_hero_text'       => 'Manage all real estate valuation processes clearly and efficiently.',
+
+    // ── Search hint ───────────────────────────────────────────
+    'search_placeholder'    => 'Search by client or address…',
+
+    // ── Datetime ──────────────────────────────────────────────
+    'viewing_date_hint'     => 'Format: DD.MM.YYYY HH:MM (24h) — year cannot be in the future',
 ];

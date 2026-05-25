@@ -1,6 +1,6 @@
 <?php
 /**
- * Dashboard — Phase 5
+ * Dashboard
  *
  * Left column : filter toolbar + paginated valuations table
  * Right column: upcoming viewings widget + donut chart

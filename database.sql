@@ -108,3 +108,6 @@ CREATE TABLE IF NOT EXISTS activity_log (
     CONSTRAINT fk_activity_user
         FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Phase 6: profile photo support
+ALTER TABLE users ADD COLUMN IF NOT EXISTS avatar VARCHAR(255) NULL DEFAULT NULL;

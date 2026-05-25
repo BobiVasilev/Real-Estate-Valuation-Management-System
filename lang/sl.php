@@ -176,4 +176,48 @@ return [
     '404_heading'           => '404 — Stran ne obstaja',
     '404_text'              => 'Stran, ki jo iščete, ne obstaja ali je bila premaknjena.',
     '404_cta'               => 'Nazaj na pregled',
+
+    // ── Landing / home page ───────────────────────────────────
+    'home_hero_label'       => 'Profesionalna orodja za cenilce',
+    'home_hero_title'       => 'Upravljanje cenitev nepremičnin',
+    'home_hero_subtitle'    => 'Vodite evidenco naročnikov, namene cenitev, podlage vrednosti in termine ogledov — vse na enem mestu.',
+    'home_cta_join'         => 'Začnite brezplačno',
+    'home_cta_login'        => 'Prijava',
+    'home_cta_register'     => 'Registracija',
+    'home_feature1_title'   => 'Popoln pregled',
+    'home_feature1_text'    => 'Vse cenitve na enem mestu z iskanjem, filtriranjem in razvrščanjem.',
+    'home_feature2_title'   => 'Sledenje ogledov',
+    'home_feature2_text'    => 'Prihajajoči termini vedno pred vami — nikoli ne zamudite ogleda.',
+    'home_feature3_title'   => 'Dvojezično',
+    'home_feature3_text'    => 'Vmesnik v slovenščini in angleščini z enim klikom.',
+    'home_feature4_title'   => 'Varni podatki',
+    'home_feature4_text'    => 'Vaši podatki so zaščiteni z bcrypt gesli in PDO poizvedbami.',
+    'home_stats_users'      => 'aktivnih cenilcev',
+    'home_stats_vals'       => 'ustvarjenih cenitev',
+    'home_stats_uptime'     => 'razpoložljivost',
+    'home_already'          => 'Že imate račun?',
+
+    // ── Profile — extended ────────────────────────────────────
+    'profile_photo'         => 'Profilna slika',
+    'profile_photo_change'  => 'Zamenjaj sliko',
+    'profile_photo_remove'  => 'Odstrani sliko',
+    'profile_photo_hint'    => 'JPG ali PNG, največ 2 MB',
+    'profile_photo_updated' => 'Profilna slika je bila posodobljena.',
+    'profile_photo_removed' => 'Profilna slika je bila odstranjena.',
+    'profile_photo_invalid' => 'Neveljavna datoteka. Dovolite le JPG in PNG do 2 MB.',
+    'profile_stats'         => 'Statistika',
+    'stat_total'            => 'Skupaj cenitev',
+    'stat_upcoming'         => 'Prihajajoči ogledi',
+    'stat_this_month'       => 'Ta mesec',
+    'stat_last_action'      => 'Zadnja dejavnost',
+
+    // ── Login hero (translated) ───────────────────────────────
+    'login_hero_title'      => 'Vaše cenitve na enem mestu',
+    'login_hero_text'       => 'Upravljajte vse postopke ocenjevanja vrednosti nepremičnin pregledno in učinkovito.',
+
+    // ── Search hint ───────────────────────────────────────────
+    'search_placeholder'    => 'Iščite po naročniku ali naslovu…',
+
+    // ── Datetime ──────────────────────────────────────────────
+    'viewing_date_hint'     => 'Format: DD.MM.LLLL HH:MM (24h) — leto ne sme biti v prihodnosti',
 ];
