@@ -38,27 +38,70 @@ A full-stack web application for managing real estate valuations built with PHP 
 
 ---
 
-## Setup
+## Setup & Quick Start (Windows)
 
-### 1. Clone
+The easiest way to start is by **double-clicking** the `.bat` files directly in File Explorer. They automatically detect your XAMPP installation, start the MySQL server, and seed the database if needed.
 
+### 1. Start and Initialize the Database
+
+**Option A — Double-click (recommended):** Double-click `start_db.bat` in File Explorer.
+
+**Option B — Command Prompt (`cmd`):**
+```cmd
+start_db.bat
+```
+
+**Option C — PowerShell:** PowerShell requires a `.\` prefix for local scripts:
+```powershell
+.\start_db.bat
+```
+
+> What it does: starts the MySQL/MariaDB server via XAMPP (stays running after the script exits), then creates and seeds the `real_estate_valuations` database if it doesn't exist.
+
+---
+
+### 2. Start the Development Web Server
+
+**Option A — Double-click (recommended):** Double-click `start_server.bat` in File Explorer.
+
+**Option B — Command Prompt (`cmd`):**
+```cmd
+start_server.bat
+```
+
+**Option C — PowerShell:**
+```powershell
+.\start_server.bat
+```
+
+> Opens the PHP built-in server at **http://127.0.0.1:8000** — visit that URL in your browser to use the app.
+
+---
+
+### ⚠️ PowerShell Note
+PowerShell does **not** run scripts in the current directory without a `.\` prefix (this is a Windows security policy, not a bug). Always use `.\start_db.bat` instead of `start_db.bat` in PowerShell terminals.
+
+---
+
+## Manual Setup (Other OS)
+
+If you are not on Windows or want to configure the services manually, follow these steps:
+
+### 1. Clone & Position
 ```bash
 git clone <repo-url>
 cd real-estate-valuations
 ```
 
-### 2. Import the database
-
+### 2. Import the Database
+Ensure your MySQL server is running and import the database script:
 ```bash
 mysql -u root -p < database.sql
 ```
+*Or paste `database.sql` into phpMyAdmin → SQL tab.*
 
-Or paste `database.sql` into phpMyAdmin → SQL tab.
-
-### 3. Configure DB connection
-
-Edit `includes/db.php`:
-
+### 3. Configure DB Connection
+Edit `includes/db.php` if you are using custom credentials:
 ```php
 define('DB_HOST', 'localhost');
 define('DB_NAME', 'real_estate_valuations');
@@ -66,13 +109,18 @@ define('DB_USER', 'your_user');
 define('DB_PASS', 'your_password');
 ```
 
-### 4. Serve the project
-
-**XAMPP:** place in `htdocs/real-estate-valuations/`, open `http://localhost/real-estate-valuations/`.
-
-**PHP built-in server (no .htaccess support):**
+### 4. Serve the Project
+**Using PHP built-in server:**
 ```bash
-php -S localhost:8000
+php serve.php
+```
+Or with custom parameters:
+```bash
+php serve.php --host=0.0.0.0 --port=8080
+```
+Or raw PHP CLI command:
+```bash
+php -S localhost:8000 -t . router.php
 ```
 
 ---
